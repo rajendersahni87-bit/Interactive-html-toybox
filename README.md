@@ -20,3 +20,4 @@ Open the project folder in your browser or an editor and open any `index.html` t
 ## License
 
 Public domain for learning and experimentation.
+
