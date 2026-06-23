@@ -1,0 +1,170 @@
+*{
+    margin: 0%;
+    padding: 0%;
+    box-sizing: border-box;
+}
+html,body{
+    width: 100%;
+    height: 100%;
+}
+#main{
+    width: 100%;
+    height: 100%;
+}
+#header{
+    display: flex;
+    width: 100%;
+    /* height: 10%; */
+    height: 10vh;
+    background-color: rgb(244, 249, 249);
+    position: fixed;
+    align-items: center;
+   justify-content: space-between;
+
+}
+#logo{
+    height: 70%;
+    /* margin: 25px; */
+
+}
+#logo img{
+    height: 100%;
+    width: 100%;
+    object-fit: cover;
+}
+.texts{
+    /* background-color: rgb(224, 224, 230); */
+    /* margin: 20px; */
+    color: rgb(28, 11, 219);
+    display: flex;
+}
+.texts:hover{
+    color: rgb(36, 232, 167);
+}
+#fakeheader{
+    width: 100%;
+    height: 10%;
+    background-color: aliceblue;
+}
+#page1{
+    width: 100%;
+    height: 90%;
+    background-color: rgb(249, 251, 250);
+}
+#strip{
+    width: 100%;
+    height: 8%;
+    background-color: blue;
+    display: flex;
+    color: white;
+    align-items: center;
+    justify-content: center;
+}
+#strip u{
+    font-weight: lighter;
+    margin-left: 30px;
+}
+#content{
+    width: 100%;
+    height: 80%;
+    /* background-color: rgb(230, 138, 157); */
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+}
+#box1{
+    height: 90%;
+    width: 47%;
+    background-color: white;
+}
+#box2{
+    height: 90%;
+    width: 47%;
+    background-color: aquamarine;
+}
+
+#heading{
+    width: 100%;
+    height: 12%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+}
+#box1 h1{
+    margin: 30px 10px;
+    font-weight: 600;
+    color: rgb(3, 3, 62);
+    font-size: 50px;
+}
+#box1 p{
+    font-size: xx-large;
+    margin: 30px 10px;
+    font-weight:lighter;
+}
+#btns{
+    display: flex;
+}
+#btn1{
+    text-align: center;
+    margin: 10px;
+    width: 25%;
+    padding: 10px 20px;
+    color: white;
+    background-color: rgb(3, 144, 191);
+    border-radius: 5px;
+}
+#btn1:hover{
+    background-color: rgb(14, 14, 161);
+}
+#btn2{
+    text-align: center;
+    margin: 10px;
+    width: 25%;
+    padding: 10px 20px;
+    color: rgb(89, 213, 255);
+    border: 1px solid rgb(89, 213, 255);
+    border-radius: 5px;
+}
+#btn2:hover{
+    background-color:aquamarine;
+    color:rgb(0, 67, 90);
+    border-color:rgb(0, 67, 90);
+}
+#page2{
+    width: 100%;
+    height: 90%;
+    background-color: rgb(115, 10, 227);
+}
+#contactdetails{
+    text-align: center;
+    color: rgb(28, 11, 219);
+    /* margin-left: 30px; */
+    font-weight: lighter;
+}
+.icon{
+    /* margin-left: 20px; */
+    padding: 10px;
+    border-radius: 50px;
+}
+.icon:hover{
+    background-color: aquamarine;
+}
+#login{
+    display: flex;
+    /* margin-left: 20px; */
+    padding: 10px;
+    border-radius: 50px;
+}
+#login:hover{
+    background-color: aquamarine;
+}
+#try{
+    /* margin-left: 30px; */
+    background-color: rgb(48, 231, 48);
+    padding: 10px 20px;
+    color: white;
+}
+#try:hover{
+    background-color: rgb(3, 42, 3);
+}

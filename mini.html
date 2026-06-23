@@ -1,0 +1,2911 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Payroll Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .login-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Login Screen -->
+    <div id="loginScreen" class="min-h-screen login-bg flex items-center justify-center px-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Payroll System</h1>
+                <p class="text-gray-600">Employee Payroll Management</p>
+            </div>
+            
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="username" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter username" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="password" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter password" required>
+                </div>
+                
+                <div class="flex items-center justify-between">
+                    <label class="flex items-center">
+                        <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                        <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                    </label>
+                    <a href="#" class="text-sm text-blue-600 hover:text-blue-800">Forgot password?</a>
+                </div>
+                
+                <button type="submit" class="w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 transition duration-200 font-medium">
+                    Sign In
+                </button>
+                
+                <div class="text-center">
+                    <button type="button" onclick="showRegistration()" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                        Create New Account →
+                    </button>
+                </div>
+                
+                <div class="text-center mt-2">
+                    <button type="button" onclick="showUserDebugInfo()" class="text-xs text-gray-500 hover:text-gray-700">
+                        Debug: Show User Info
+                    </button>
+                </div>
+            </form>
+            
+            <div class="mt-6 p-4 bg-blue-50 rounded-lg">
+                <p class="text-sm text-blue-800 font-medium">Demo Credentials:</p>
+                <p class="text-xs text-blue-600">HR Manager: admin / password123</p>
+                <p class="text-xs text-blue-600">Employee: employee / emp123</p>
+                <p class="text-xs text-blue-600 mt-2">Or create your own account above!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Registration Screen -->
+    <div id="registrationScreen" class="hidden min-h-screen login-bg flex items-center justify-center px-4">
+        <div class="bg-white rounded-2xl shadow-2xl p-8 w-full max-w-md">
+            <div class="text-center mb-8">
+                <h1 class="text-3xl font-bold text-gray-800 mb-2">Create Account</h1>
+                <p class="text-gray-600">Join the Payroll System</p>
+            </div>
+            
+            <form id="registrationForm" class="space-y-6">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                    <input type="text" id="regFullName" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your full name" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                    <input type="email" id="regEmail" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+                    <input type="text" id="regUsername" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Choose a username" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+                    <input type="password" id="regPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Create a password" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Confirm Password</label>
+                    <input type="password" id="regConfirmPassword" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Confirm your password" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Role</label>
+                    <select id="regRole" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                        <option value="">Select your role</option>
+                        <option value="hr">HR Manager</option>
+                        <option value="candidate">Job Candidate</option>
+                        <option value="employee">Employee</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="w-full bg-green-600 text-white py-3 px-4 rounded-lg hover:bg-green-700 transition duration-200 font-medium">
+                    Create Account
+                </button>
+                
+                <div class="text-center">
+                    <button type="button" onclick="showLogin()" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                        ← Back to Login
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Application -->
+    <div id="mainApp" class="hidden">
+        <div class="container mx-auto px-4 py-8">
+            <!-- Header -->
+            <div class="bg-white rounded-xl shadow-lg p-6 mb-8 flex justify-between items-center">
+                <div>
+                    <h1 class="text-3xl font-bold text-gray-800 mb-2">Employee Payroll Management System</h1>
+                    <p class="text-gray-600">Comprehensive employee and payroll solution</p>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-sm text-gray-600">Welcome, <span id="currentUser" class="font-medium"></span></span>
+                    <button onclick="logout()" class="bg-red-500 text-white px-4 py-2 rounded-lg hover:bg-red-600 transition duration-200">
+                        Logout
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="bg-white rounded-xl shadow-lg mb-8">
+                <div class="flex border-b overflow-x-auto">
+                    <button onclick="showTab('candidates')" id="candidatesTab" class="px-6 py-4 font-medium text-blue-600 border-b-2 border-blue-600 whitespace-nowrap">
+                        Candidates
+                    </button>
+                    <button onclick="showTab('qualifications')" id="qualificationsTab" class="px-6 py-4 font-medium text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                        Qualifications
+                    </button>
+                    <button onclick="showTab('aptitude')" id="aptitudeTab" class="px-6 py-4 font-medium text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                        Aptitude Tests
+                    </button>
+                    <button onclick="showTab('evaluation')" id="evaluationTab" class="px-6 py-4 font-medium text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                        Evaluation
+                    </button>
+                    <button onclick="showTab('employees')" id="employeesTab" class="px-6 py-4 font-medium text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                        Employees
+                    </button>
+                    <button onclick="showTab('payroll')" id="payrollTab" class="px-6 py-4 font-medium text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                        Payroll
+                    </button>
+                    <button onclick="showTab('reports')" id="reportsTab" class="px-6 py-4 font-medium text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                        Reports
+                    </button>
+                    <button onclick="showTab('instructions')" id="instructionsTab" class="px-6 py-4 font-medium text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                        Instructions
+                    </button>
+                    <button onclick="showTab('help')" id="helpTab" class="px-6 py-4 font-medium text-gray-500 hover:text-gray-700 whitespace-nowrap">
+                        Help & Contact
+                    </button>
+                </div>
+            </div>
+
+            <!-- Candidates Tab -->
+            <div id="candidatesContent" class="tab-content">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Add Candidate Form -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Add New Candidate</h2>
+                            <form id="candidateForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" id="candidateName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+                                    <input type="email" id="candidateEmail" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                                    <input type="tel" id="candidatePhone" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Applied Field</label>
+                                    <select id="appliedField" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="Engineering">Engineering</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Sales">Sales</option>
+                                        <option value="HR">Human Resources</option>
+                                        <option value="Finance">Finance</option>
+                                        <option value="Design">Design</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Status</label>
+                                    <select id="candidateStatus" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="Applied">Applied</option>
+                                        <option value="Screening">Screening</option>
+                                        <option value="Interview">Interview</option>
+                                        <option value="Testing">Testing</option>
+                                        <option value="Hired">Hired</option>
+                                        <option value="Rejected">Rejected</option>
+                                    </select>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 font-medium">
+                                    Add Candidate
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Candidate List -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Candidate Pipeline</h2>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-gray-200">
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Name</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Email</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Field</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Status</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Score</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="candidateList">
+                                        <!-- Candidates will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Qualifications Tab -->
+            <div id="qualificationsContent" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Add Qualification Form -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Add Qualification</h2>
+                        <form id="qualificationForm" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select Candidate</label>
+                                <select id="qualificationCandidate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Choose a candidate...</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Education Level</label>
+                                <select id="educationLevel" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="High School">High School</option>
+                                    <option value="Bachelor's">Bachelor's Degree</option>
+                                    <option value="Master's">Master's Degree</option>
+                                    <option value="PhD">PhD</option>
+                                    <option value="Certification">Professional Certification</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Degree Type</label>
+                                <select id="degreeType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="Regular">Regular (Full-time)</option>
+                                    <option value="Open/Distance">Open/Distance Learning</option>
+                                    <option value="Part-time">Part-time</option>
+                                    <option value="Online">Online</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">University/Board</label>
+                                <select id="university" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="IIT">IIT (Indian Institute of Technology)</option>
+                                    <option value="NIT">NIT (National Institute of Technology)</option>
+                                    <option value="IIIT">IIIT (Indian Institute of Information Technology)</option>
+                                    <option value="IIM">IIM (Indian Institute of Management)</option>
+                                    <option value="BITS">BITS Pilani</option>
+                                    <option value="DTU">DTU (Delhi Technological University)</option>
+                                    <option value="NSUT">NSUT (Netaji Subhas University of Technology)</option>
+                                    <option value="AKTU">AKTU (Dr. A.P.J. Abdul Kalam Technical University)</option>
+                                    <option value="IPU">IPU (Guru Gobind Singh Indraprastha University)</option>
+                                    <option value="DU">DU (University of Delhi)</option>
+                                    <option value="JNU">JNU (Jawaharlal Nehru University)</option>
+                                    <option value="BHU">BHU (Banaras Hindu University)</option>
+                                    <option value="AMU">AMU (Aligarh Muslim University)</option>
+                                    <option value="VIT">VIT (Vellore Institute of Technology)</option>
+                                    <option value="SRM">SRM Institute of Science and Technology</option>
+                                    <option value="Manipal">Manipal Academy of Higher Education</option>
+                                    <option value="Other">Other University/Board</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Institute/College Name</label>
+                                <input type="text" id="instituteName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., IIT Delhi, NSUT, etc." required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">School Name (10th/12th)</label>
+                                <input type="text" id="schoolName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., Delhi Public School, Kendriya Vidyalaya, etc.">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Field of Study</label>
+                                <input type="text" id="fieldOfStudy" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., Computer Science" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Years of Experience</label>
+                                <input type="number" id="yearsExperience" min="0" max="50" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Skills (comma-separated)</label>
+                                <textarea id="skills" rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="JavaScript, React, Node.js, etc."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Learning Platforms (where skills were learned)</label>
+                                <textarea id="learningPlatforms" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="e.g., Coursera, Udemy, YouTube, FreeCodeCamp, etc."></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Previous Companies</label>
+                                <textarea id="previousCompanies" rows="2" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Company names and roles"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">GPA/Grade (0-4.0 or 0-100)</label>
+                                <input type="number" id="gpa" step="0.1" min="0" max="100" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                            </div>
+                            <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition duration-200 font-medium">
+                                Save Qualification
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Qualifications List -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Candidate Qualifications</h2>
+                        <div id="qualificationsList" class="space-y-4 max-h-96 overflow-y-auto">
+                            <!-- Qualifications will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Aptitude Tests Tab -->
+            <div id="aptitudeContent" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Test Selection -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Select Test</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Candidate</label>
+                                <select id="testCandidate" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Choose a candidate...</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Test Type</label>
+                                <select id="testType" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="Engineering">Engineering Test</option>
+                                    <option value="Marketing">Marketing Test</option>
+                                    <option value="Sales">Sales Test</option>
+                                    <option value="HR">HR Test</option>
+                                    <option value="Finance">Finance Test</option>
+                                    <option value="Design">Design Test</option>
+                                </select>
+                            </div>
+                            <button onclick="startTest()" class="w-full bg-purple-600 text-white py-2 px-4 rounded-lg hover:bg-purple-700 transition duration-200 font-medium">
+                                Start Test
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Test Interface -->
+                    <div class="lg:col-span-2">
+                        <div id="testInterface" class="bg-white rounded-xl shadow-lg p-6 hidden">
+                            <div class="flex justify-between items-center mb-6">
+                                <h2 class="text-xl font-semibold text-gray-800" id="testTitle">Aptitude Test</h2>
+                                <div class="text-sm text-gray-600">
+                                    Question <span id="currentQuestion">1</span> of <span id="totalQuestions">10</span>
+                                </div>
+                            </div>
+                            
+                            <div id="questionContainer" class="mb-6">
+                                <!-- Questions will be populated here -->
+                            </div>
+                            
+                            <div class="flex justify-between">
+                                <button onclick="previousQuestion()" id="prevBtn" class="bg-gray-500 text-white py-2 px-4 rounded-lg hover:bg-gray-600 transition duration-200 disabled:opacity-50" disabled>
+                                    Previous
+                                </button>
+                                <button onclick="nextQuestion()" id="nextBtn" class="bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200">
+                                    Next
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Test Results -->
+                        <div id="testResults" class="bg-white rounded-xl shadow-lg p-6 hidden">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Test Results</h2>
+                            <div id="resultsContent">
+                                <!-- Results will be populated here -->
+                            </div>
+                        </div>
+
+                        <!-- Previous Test Scores -->
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Test History</h2>
+                            <div id="testHistory" class="space-y-3">
+                                <!-- Test history will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Evaluation Tab -->
+            <div id="evaluationContent" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Candidate Selection -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Candidate Evaluation</h2>
+                        <div class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select Candidate</label>
+                                <select id="evaluationCandidate" onchange="calculateScore()" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Choose a candidate...</option>
+                                </select>
+                            </div>
+                            
+                            <div id="candidateInfo" class="hidden p-4 bg-blue-50 rounded-lg">
+                                <h3 class="font-medium text-blue-800 mb-2">Candidate Information</h3>
+                                <div id="candidateDetails" class="text-sm text-blue-700 space-y-1">
+                                    <!-- Candidate details will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div id="evaluationDetails" class="hidden">
+                                <div class="space-y-4">
+                                    <div class="p-4 bg-gray-50 rounded-lg">
+                                        <h3 class="font-medium text-gray-800 mb-2">Scoring Breakdown</h3>
+                                        <div class="space-y-2 text-sm">
+                                            <div class="flex justify-between">
+                                                <span>Education Score:</span>
+                                                <span id="educationScore" class="font-medium">0/25</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>Experience Score:</span>
+                                                <span id="experienceScore" class="font-medium">0/25</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>Skills Score:</span>
+                                                <span id="skillsScore" class="font-medium">0/25</span>
+                                            </div>
+                                            <div class="flex justify-between">
+                                                <span>Aptitude Score:</span>
+                                                <span id="aptitudeScore" class="font-medium">0/25</span>
+                                            </div>
+                                            <div class="flex justify-between font-semibold text-lg border-t pt-2">
+                                                <span>Total Score:</span>
+                                                <span id="totalScore">0/100</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="p-4 bg-green-50 rounded-lg">
+                                        <h3 class="font-medium text-green-800 mb-2">Market-Based Salary (2024)</h3>
+                                        <div class="space-y-2">
+                                            <div class="text-2xl font-bold text-green-600" id="estimatedSalary">$0</div>
+                                            <div class="text-xl font-semibold text-green-500" id="estimatedSalaryINR">₹0</div>
+                                            <div class="text-sm text-green-600" id="salaryBreakdown">Based on market rates + performance</div>
+                                        </div>
+                                    </div>
+                                    
+                                    <button onclick="hireCandidateFromEvaluation()" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition duration-200 font-medium">
+                                        Hire Candidate
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Fresher Evaluation -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">🎓 Fresher Evaluation</h2>
+                        <div id="fresherEvaluation" class="space-y-4">
+                            <p class="text-gray-600 text-sm">For candidates with 0-2 years of experience</p>
+                            
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <h3 class="font-medium text-blue-800 mb-2">Evaluation Criteria</h3>
+                                <div class="text-sm text-blue-700 space-y-1">
+                                    <p>• <strong>Education (40%):</strong> University prestige, degree type, GPA</p>
+                                    <p>• <strong>Skills (30%):</strong> Technical skills, certifications</p>
+                                    <p>• <strong>Aptitude (20%):</strong> Test performance</p>
+                                    <p>• <strong>Projects (10%):</strong> Academic/personal projects</p>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <h3 class="font-medium text-green-800 mb-2">Salary Range (2024)</h3>
+                                <div class="text-sm text-green-700 space-y-1">
+                                    <p><strong>Engineering:</strong> $85K - $120K</p>
+                                    <p><strong>Marketing:</strong> $55K - $75K</p>
+                                    <p><strong>Sales:</strong> $48K - $65K</p>
+                                    <p><strong>HR:</strong> $52K - $70K</p>
+                                    <p><strong>Finance:</strong> $58K - $78K</p>
+                                    <p><strong>Design:</strong> $55K - $75K</p>
+                                </div>
+                            </div>
+                            
+                            <div id="fresherResults" class="hidden p-4 bg-yellow-50 rounded-lg">
+                                <h3 class="font-medium text-yellow-800 mb-2">Fresher Evaluation Results</h3>
+                                <div id="fresherDetails" class="text-sm text-yellow-700">
+                                    <!-- Fresher evaluation details will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Experienced Evaluation -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">💼 Experienced Evaluation</h2>
+                        <div id="experiencedEvaluation" class="space-y-4">
+                            <p class="text-gray-600 text-sm">For candidates with 3+ years of experience</p>
+                            
+                            <div class="p-4 bg-purple-50 rounded-lg">
+                                <h3 class="font-medium text-purple-800 mb-2">Evaluation Criteria</h3>
+                                <div class="text-sm text-purple-700 space-y-1">
+                                    <p>• <strong>Experience (40%):</strong> Years, companies, roles</p>
+                                    <p>• <strong>Skills (25%):</strong> Advanced technical skills</p>
+                                    <p>• <strong>Aptitude (20%):</strong> Test performance</p>
+                                    <p>• <strong>Education (15%):</strong> Degree and university</p>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 bg-orange-50 rounded-lg">
+                                <h3 class="font-medium text-orange-800 mb-2">Salary Range (2024)</h3>
+                                <div class="text-sm text-orange-700 space-y-1">
+                                    <p><strong>Engineering:</strong> $120K - $180K</p>
+                                    <p><strong>Marketing:</strong> $78K - $125K</p>
+                                    <p><strong>Sales:</strong> $72K - $115K</p>
+                                    <p><strong>HR:</strong> $75K - $118K</p>
+                                    <p><strong>Finance:</strong> $85K - $135K</p>
+                                    <p><strong>Design:</strong> $80K - $130K</p>
+                                </div>
+                            </div>
+                            
+                            <div id="experiencedResults" class="hidden p-4 bg-indigo-50 rounded-lg">
+                                <h3 class="font-medium text-indigo-800 mb-2">Experienced Evaluation Results</h3>
+                                <div id="experiencedDetails" class="text-sm text-indigo-700">
+                                    <!-- Experienced evaluation details will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Job Platform Recommendations -->
+                <div class="mt-8 bg-white rounded-xl shadow-lg p-6">
+                    <h2 class="text-xl font-semibold text-gray-800 mb-4">🎯 Job Platform Recommendations</h2>
+                    <div id="jobPlatformRecommendations" class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="p-4 bg-green-50 rounded-lg text-center">
+                            <div class="text-lg font-bold text-green-600">80-100 Score</div>
+                            <div class="text-sm text-green-700 mt-2">LinkedIn Premium, AngelList, Glassdoor</div>
+                        </div>
+                        <div class="p-4 bg-blue-50 rounded-lg text-center">
+                            <div class="text-lg font-bold text-blue-600">60-79 Score</div>
+                            <div class="text-sm text-blue-700 mt-2">LinkedIn, Naukri.com, Indeed, Monster</div>
+                        </div>
+                        <div class="p-4 bg-yellow-50 rounded-lg text-center">
+                            <div class="text-lg font-bold text-yellow-600">40-59 Score</div>
+                            <div class="text-sm text-yellow-700 mt-2">Naukri.com, Shine.com, Freshersworld</div>
+                        </div>
+                        <div class="p-4 bg-red-50 rounded-lg text-center">
+                            <div class="text-lg font-bold text-red-600">Below 40</div>
+                            <div class="text-sm text-red-700 mt-2">Focus on skill development, Internshala</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Employees Tab -->
+            <div id="employeesContent" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Add Employee Form -->
+                    <div class="lg:col-span-1">
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Add New Employee</h2>
+                            <form id="employeeForm" class="space-y-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Full Name</label>
+                                    <input type="text" id="employeeName" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Employee ID</label>
+                                    <input type="text" id="employeeId" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Department</label>
+                                    <select id="department" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="Engineering">Engineering</option>
+                                        <option value="Marketing">Marketing</option>
+                                        <option value="Sales">Sales</option>
+                                        <option value="HR">Human Resources</option>
+                                        <option value="Finance">Finance</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Position</label>
+                                    <input type="text" id="position" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Hourly Rate ($)</label>
+                                    <input type="number" id="hourlyRate" step="0.01" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                                </div>
+                                <button type="submit" class="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 font-medium">
+                                    Add Employee
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Employee List -->
+                    <div class="lg:col-span-2">
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <h2 class="text-xl font-semibold text-gray-800 mb-4">Employee Directory</h2>
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-gray-200">
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Name</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">ID</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Department</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Position</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Rate</th>
+                                            <th class="text-left py-3 px-4 font-medium text-gray-700">Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="employeeList">
+                                        <!-- Employees will be populated here -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Payroll Tab -->
+            <div id="payrollContent" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Payroll Calculator -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Calculate Payroll</h2>
+                        <form id="payrollForm" class="space-y-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Select Employee</label>
+                                <select id="payrollEmployee" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">Choose an employee...</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Hours Worked</label>
+                                <input type="number" id="hoursWorked" step="0.5" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-2">Pay Period</label>
+                                <input type="week" id="payPeriod" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent" required>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Overtime Hours</label>
+                                    <input type="number" id="overtimeHours" step="0.5" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium text-gray-700 mb-2">Bonus ($)</label>
+                                    <input type="number" id="bonus" step="0.01" value="0" class="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+                            <button type="submit" class="w-full bg-green-600 text-white py-2 px-4 rounded-lg hover:bg-green-700 transition duration-200 font-medium">
+                                Calculate Payroll
+                            </button>
+                        </form>
+
+                        <!-- Payroll Result -->
+                        <div id="payrollResult" class="mt-6 p-4 bg-gray-50 rounded-lg hidden">
+                            <h3 class="font-semibold text-gray-800 mb-3">Payroll Calculation</h3>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span>Regular Hours:</span>
+                                    <span id="regularHours">0</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Regular Pay:</span>
+                                    <span id="regularPay">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Overtime Pay:</span>
+                                    <span id="overtimePay">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Bonus:</span>
+                                    <span id="bonusAmount">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Gross Pay:</span>
+                                    <span id="grossPay">$0.00</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Tax Deduction (20%):</span>
+                                    <span id="taxDeduction">$0.00</span>
+                                </div>
+                                <div class="flex justify-between font-semibold text-lg border-t pt-2">
+                                    <span>Net Pay:</span>
+                                    <span id="netPay">$0.00</span>
+                                </div>
+                            </div>
+                            <button onclick="savePayroll()" class="w-full mt-4 bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition duration-200 font-medium">
+                                Save Payroll Record
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Recent Payroll Records -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Recent Payroll Records</h2>
+                        <div id="payrollRecords" class="space-y-3">
+                            <!-- Payroll records will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Instructions Tab -->
+            <div id="instructionsContent" class="tab-content hidden">
+                <div class="bg-white rounded-xl shadow-lg p-8">
+                    <h2 class="text-2xl font-bold text-gray-800 mb-6">📋 How to Use the HR Management System</h2>
+                    
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                        <!-- For HR Managers -->
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-semibold text-blue-600 mb-4">👨‍💼 For HR Managers</h3>
+                            
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">1. Managing Candidates</h4>
+                                <ul class="text-sm text-blue-700 space-y-1">
+                                    <li>• Add new candidates with basic information</li>
+                                    <li>• Track application status (Applied → Screening → Interview → Testing → Hired/Rejected)</li>
+                                    <li>• View candidate pipeline and scores</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">2. Recording Qualifications</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• Add detailed education information including university/board</li>
+                                    <li>• Specify degree type (Regular/Open/Distance/Online)</li>
+                                    <li>• Record institute names, school details</li>
+                                    <li>• List skills and learning platforms used</li>
+                                    <li>• Add work experience and previous companies</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="p-4 bg-purple-50 rounded-lg">
+                                <h4 class="font-semibold text-purple-800 mb-2">3. Conducting Aptitude Tests</h4>
+                                <ul class="text-sm text-purple-700 space-y-1">
+                                    <li>• Select candidate and appropriate test type</li>
+                                    <li>• Each test contains 20+ field-specific questions</li>
+                                    <li>• Tests cover Engineering, Marketing, Sales, HR, Finance, Design</li>
+                                    <li>• View test history and scores</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="p-4 bg-yellow-50 rounded-lg">
+                                <h4 class="font-semibold text-yellow-800 mb-2">4. Candidate Evaluation & Salary Calculation</h4>
+                                <ul class="text-sm text-yellow-700 space-y-1">
+                                    <li>• Automatic scoring based on education, experience, skills, and aptitude</li>
+                                    <li>• Market-based salary calculation (2024 rates)</li>
+                                    <li>• University prestige multipliers (IIT, NIT, etc.)</li>
+                                    <li>• Performance bonuses for exceptional candidates</li>
+                                    <li>• Dual currency display (USD and INR)</li>
+                                    <li>• Job platform recommendations based on scores</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <!-- For Candidates -->
+                        <div class="space-y-6">
+                            <h3 class="text-xl font-semibold text-green-600 mb-4">👩‍🎓 For Job Candidates</h3>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <h4 class="font-semibold text-green-800 mb-2">1. Login as Candidate</h4>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• Use credentials: candidate / apply123</li>
+                                    <li>• Access limited to qualification and test sections</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <h4 class="font-semibold text-blue-800 mb-2">2. Complete Your Profile</h4>
+                                <ul class="text-sm text-blue-700 space-y-1">
+                                    <li>• Fill detailed qualification information</li>
+                                    <li>• Select your university/board from comprehensive list</li>
+                                    <li>• Specify if degree is Regular or Open/Distance</li>
+                                    <li>• Add institute and school names</li>
+                                    <li>• List all relevant skills and where you learned them</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="p-4 bg-purple-50 rounded-lg">
+                                <h4 class="font-semibold text-purple-800 mb-2">3. Take Aptitude Tests</h4>
+                                <ul class="text-sm text-purple-700 space-y-1">
+                                    <li>• Choose test matching your field of interest</li>
+                                    <li>• Answer 20+ comprehensive questions</li>
+                                    <li>• Navigate between questions freely</li>
+                                    <li>• Submit when ready for immediate results</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="p-4 bg-orange-50 rounded-lg">
+                                <h4 class="font-semibold text-orange-800 mb-2">4. Understanding Your Evaluation</h4>
+                                <ul class="text-sm text-orange-700 space-y-1">
+                                    <li>• Education Score: Based on degree level and university prestige</li>
+                                    <li>• Experience Score: Years of relevant work experience</li>
+                                    <li>• Skills Score: Number and relevance of technical skills</li>
+                                    <li>• Aptitude Score: Performance on field-specific test</li>
+                                    <li>• Total score determines salary range and job recommendations</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Scoring System -->
+                    <div class="mt-8 p-6 bg-gray-50 rounded-lg">
+                        <h3 class="text-xl font-semibold text-gray-800 mb-4">🎯 Scoring System Breakdown</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-2xl font-bold text-blue-600">25</div>
+                                <div class="text-sm text-gray-600">Education Score</div>
+                                <div class="text-xs text-gray-500 mt-1">Degree level + University prestige</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-2xl font-bold text-green-600">25</div>
+                                <div class="text-sm text-gray-600">Experience Score</div>
+                                <div class="text-xs text-gray-500 mt-1">Years of work experience</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-2xl font-bold text-purple-600">25</div>
+                                <div class="text-sm text-gray-600">Skills Score</div>
+                                <div class="text-xs text-gray-500 mt-1">Technical skills count</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg">
+                                <div class="text-2xl font-bold text-orange-600">25</div>
+                                <div class="text-sm text-gray-600">Aptitude Score</div>
+                                <div class="text-xs text-gray-500 mt-1">Test performance</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Help & Contact Tab -->
+            <div id="helpContent" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Help Section -->
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">🆘 Help & Support</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <h3 class="font-semibold text-blue-800 mb-2">📚 Frequently Asked Questions</h3>
+                                <div class="space-y-3 text-sm text-blue-700">
+                                    <div>
+                                        <p class="font-medium">Q: How is salary calculated?</p>
+                                        <p>A: Based on 2024 market rates, experience level, university prestige, and performance bonuses.</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Q: What's the difference between Regular and Open degrees?</p>
+                                        <p>A: Regular degrees are full-time campus programs. Open/Distance are flexible learning programs.</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Q: How many questions are in each test?</p>
+                                        <p>A: Each aptitude test contains 20+ field-specific questions covering core concepts.</p>
+                                    </div>
+                                    <div>
+                                        <p class="font-medium">Q: Can I retake the aptitude test?</p>
+                                        <p>A: Yes, you can take tests multiple times. The system tracks all attempts.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <h3 class="font-semibold text-green-800 mb-2">💡 Tips for Better Scores</h3>
+                                <ul class="text-sm text-green-700 space-y-1">
+                                    <li>• Complete all qualification fields accurately</li>
+                                    <li>• List all relevant skills and learning platforms</li>
+                                    <li>• Take time to understand test questions</li>
+                                    <li>• Highlight experience from reputed companies</li>
+                                    <li>• Mention certifications and additional courses</li>
+                                </ul>
+                            </div>
+                            
+                            <div class="p-4 bg-yellow-50 rounded-lg">
+                                <h3 class="font-semibold text-yellow-800 mb-2">🎯 Job Platform Recommendations</h3>
+                                <div class="text-sm text-yellow-700 space-y-2">
+                                    <p><strong>80-100 Score:</strong> LinkedIn Premium, AngelList, Glassdoor</p>
+                                    <p><strong>60-79 Score:</strong> LinkedIn, Naukri.com, Indeed, Monster</p>
+                                    <p><strong>40-59 Score:</strong> Naukri.com, Shine.com, Freshersworld</p>
+                                    <p><strong>Below 40:</strong> Focus on skill development, Internshala</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Contact Section -->
+                    <div class="bg-white rounded-xl shadow-lg p-8">
+                        <h2 class="text-2xl font-bold text-gray-800 mb-6">📞 Contact & Connect</h2>
+                        
+                        <div class="space-y-6">
+                            <div class="p-4 bg-purple-50 rounded-lg">
+                                <h3 class="font-semibold text-purple-800 mb-3">👨‍💻 Platform Creator</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center space-x-3">
+                                        <div class="w-12 h-12 bg-gradient-to-r from-purple-500 to-blue-500 rounded-full flex items-center justify-center text-white font-bold text-lg">
+                                            SC
+                                        </div>
+                                        <div>
+                                            <p class="font-semibold text-gray-800">Saurabh Coder</p>
+                                            <p class="text-sm text-gray-600">Full Stack Developer & HR Tech Specialist</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="flex space-x-4 mt-4">
+                                        <a href="https://www.instagram.com/multi__xplorerrrr?igsh=Yjd2enczaHgzeTE2" target="_blank" class="flex items-center space-x-2 bg-gradient-to-r from-pink-500 to-purple-500 text-white px-4 py-2 rounded-lg hover:shadow-lg transition duration-200">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                                            </svg>
+                                            <span class="text-sm font-medium">Instagram</span>
+                                        </a>
+                                        
+                                        <a href="https://www.facebook.com/share/1Gaz42UEdr/" target="_blank" class="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:shadow-lg transition duration-200">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                            </svg>
+                                            <span class="text-sm font-medium">Facebook</span>
+                                        </a>
+                                        
+                                        <a href="https://www.linkedin.com/in/saurabh-kumar-sahni-70754a335" target="_blank" class="flex items-center space-x-2 bg-blue-700 text-white px-4 py-2 rounded-lg hover:shadow-lg transition duration-200">
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                                <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                            </svg>
+                                            <span class="text-sm font-medium">LinkedIn</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 bg-gray-50 rounded-lg">
+                                <h3 class="font-semibold text-gray-800 mb-3">📧 Support Contact</h3>
+                                <div class="space-y-2 text-sm text-gray-600">
+                                    <p><strong>Email:</strong> support@hrmanagement.com</p>
+                                    <p><strong>Phone:</strong> +91 98765 43210</p>
+                                    <p><strong>Business Hours:</strong> Mon-Fri, 9:00 AM - 6:00 PM IST</p>
+                                    <p><strong>Response Time:</strong> Within 24 hours</p>
+                                </div>
+                            </div>
+                            
+                            <div class="p-4 bg-green-50 rounded-lg">
+                                <h3 class="font-semibold text-green-800 mb-3">🚀 Feature Requests</h3>
+                                <p class="text-sm text-green-700 mb-3">Have ideas for new features? We'd love to hear from you!</p>
+                                <button class="bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition duration-200 text-sm font-medium">
+                                    Submit Feature Request
+                                </button>
+                            </div>
+                            
+                            <div class="p-4 bg-blue-50 rounded-lg">
+                                <h3 class="font-semibold text-blue-800 mb-3">📊 System Statistics</h3>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-blue-600">120+</div>
+                                        <div class="text-blue-700">Test Questions</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-blue-600">17</div>
+                                        <div class="text-blue-700">Universities</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-blue-600">6</div>
+                                        <div class="text-blue-700">Career Fields</div>
+                                    </div>
+                                    <div class="text-center">
+                                        <div class="text-2xl font-bold text-blue-600">2024</div>
+                                        <div class="text-blue-700">Market Rates</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Reports Tab -->
+            <div id="reportsContent" class="tab-content hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Summary Cards -->
+                    <div class="lg:col-span-2 grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-blue-100 rounded-full">
+                                    <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Total Candidates</p>
+                                    <p class="text-2xl font-semibold text-gray-900" id="totalCandidates">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-green-100 rounded-full">
+                                    <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Hired</p>
+                                    <p class="text-2xl font-semibold text-gray-900" id="totalHired">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-yellow-100 rounded-full">
+                                    <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">In Process</p>
+                                    <p class="text-2xl font-semibold text-gray-900" id="totalInProcess">0</p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-xl shadow-lg p-6">
+                            <div class="flex items-center">
+                                <div class="p-3 bg-purple-100 rounded-full">
+                                    <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                                    </svg>
+                                </div>
+                                <div class="ml-4">
+                                    <p class="text-sm font-medium text-gray-600">Avg Score</p>
+                                    <p class="text-2xl font-semibold text-gray-900" id="avgScore">0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Field Performance -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Field Performance</h2>
+                        <div id="fieldPerformance" class="space-y-3">
+                            <!-- Field performance will be populated here -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="bg-white rounded-xl shadow-lg p-6">
+                        <h2 class="text-xl font-semibold text-gray-800 mb-4">Recent Activity</h2>
+                        <div id="recentActivity" class="space-y-3 max-h-96 overflow-y-auto">
+                            <!-- Recent activity will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data storage
+        let currentUser = null;
+        let userRole = null;
+        let candidates = [];
+        let qualifications = [];
+        let testScores = [];
+        let employees = [];
+        let payrollRecords = [];
+        let currentTest = null;
+        let currentQuestionIndex = 0;
+
+        // Currency conversion rate (1 USD = 83 INR as of 2024)
+        const USD_TO_INR = 83;
+
+        // University multipliers for salary calculation
+        const universityMultipliers = {
+            'IIT': 1.4,
+            'NIT': 1.25,
+            'IIIT': 1.3,
+            'IIM': 1.35,
+            'BITS': 1.2,
+            'DTU': 1.15,
+            'NSUT': 1.15,
+            'AKTU': 1.0,
+            'IPU': 1.0,
+            'DU': 1.1,
+            'JNU': 1.1,
+            'BHU': 1.1,
+            'AMU': 1.1,
+            'VIT': 1.05,
+            'SRM': 1.05,
+            'Manipal': 1.05,
+            'Other': 1.0
+        };
+
+        // Job platform recommendations
+        const jobPlatforms = {
+            excellent: {
+                message: "Excellent candidate! Apply to premium platforms:",
+                platforms: ["LinkedIn Premium", "AngelList", "Glassdoor", "Hired.com"]
+            },
+            good: {
+                message: "Good candidate! Try these popular platforms:",
+                platforms: ["LinkedIn", "Naukri.com", "Indeed", "Monster.com"]
+            },
+            average: {
+                message: "Average candidate. Focus on these platforms:",
+                platforms: ["Naukri.com", "Shine.com", "Freshersworld", "TimesJobs"]
+            },
+            needsImprovement: {
+                message: "Focus on skill development first:",
+                platforms: ["Internshala", "LetsIntern", "Coursera", "Udemy"]
+            }
+        };
+
+        // User storage (in real app, this would be in a database)
+        let users = {};
+        
+        // Initialize users from localStorage or create default users
+        function initializeUsers() {
+            const storedUsers = localStorage.getItem('payrollUsers');
+            if (storedUsers) {
+                try {
+                    users = JSON.parse(storedUsers);
+                    console.log('Loaded users from localStorage:', Object.keys(users));
+                } catch (error) {
+                    console.error('Error parsing stored users:', error);
+                    users = {};
+                }
+            }
+            
+            // Always ensure default demo users exist
+            if (!users['admin']) {
+                users['admin'] = { password: 'password123', role: 'hr', name: 'HR Manager', email: 'admin@company.com' };
+            }
+            if (!users['employee']) {
+                users['employee'] = { password: 'emp123', role: 'employee', name: 'Employee User', email: 'employee@company.com' };
+            }
+            
+            // Save updated users back to localStorage
+            localStorage.setItem('payrollUsers', JSON.stringify(users));
+        }
+        
+        // Initialize users on page load
+        initializeUsers();
+
+        // Market-based salary structure (2024 rates)
+        const marketSalaries = {
+            Engineering: {
+                fresher: 85000,    // 0-1 years
+                experienced: 120000, // 2-4 years
+                senior: 160000     // 5+ years
+            },
+            Marketing: {
+                fresher: 55000,
+                experienced: 78000,
+                senior: 105000
+            },
+            Sales: {
+                fresher: 48000,
+                experienced: 72000,
+                senior: 95000
+            },
+            HR: {
+                fresher: 52000,
+                experienced: 75000,
+                senior: 98000
+            },
+            Finance: {
+                fresher: 58000,
+                experienced: 85000,
+                senior: 115000
+            },
+            Design: {
+                fresher: 55000,
+                experienced: 80000,
+                senior: 110000
+            }
+        };
+
+        // Test questions by field (20+ questions each)
+        const testQuestions = {
+            Engineering: [
+                {
+                    question: "What is the time complexity of binary search?",
+                    options: ["O(n)", "O(log n)", "O(n²)", "O(1)"],
+                    correct: 1
+                },
+                {
+                    question: "Which data structure uses LIFO principle?",
+                    options: ["Queue", "Stack", "Array", "Tree"],
+                    correct: 1
+                },
+                {
+                    question: "What does API stand for?",
+                    options: ["Application Programming Interface", "Advanced Programming Interface", "Application Process Interface", "Advanced Process Interface"],
+                    correct: 0
+                },
+                {
+                    question: "Which sorting algorithm has the best average case time complexity?",
+                    options: ["Bubble Sort", "Selection Sort", "Quick Sort", "Insertion Sort"],
+                    correct: 2
+                },
+                {
+                    question: "What is the purpose of version control systems?",
+                    options: ["Code compilation", "Track changes in code", "Code execution", "Code debugging"],
+                    correct: 1
+                },
+                {
+                    question: "What does SQL stand for?",
+                    options: ["Structured Query Language", "Simple Query Language", "Standard Query Language", "System Query Language"],
+                    correct: 0
+                },
+                {
+                    question: "Which HTTP method is used to update data?",
+                    options: ["GET", "POST", "PUT", "DELETE"],
+                    correct: 2
+                },
+                {
+                    question: "What is the main purpose of a database index?",
+                    options: ["Store data", "Speed up queries", "Backup data", "Encrypt data"],
+                    correct: 1
+                },
+                {
+                    question: "Which design pattern ensures only one instance of a class?",
+                    options: ["Factory", "Observer", "Singleton", "Strategy"],
+                    correct: 2
+                },
+                {
+                    question: "What does CSS stand for?",
+                    options: ["Computer Style Sheets", "Cascading Style Sheets", "Creative Style Sheets", "Colorful Style Sheets"],
+                    correct: 1
+                },
+                {
+                    question: "Which protocol is used for secure web communication?",
+                    options: ["HTTP", "HTTPS", "FTP", "SMTP"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of unit testing?",
+                    options: ["Test entire application", "Test individual components", "Test user interface", "Test database"],
+                    correct: 1
+                },
+                {
+                    question: "Which data structure is best for implementing a priority queue?",
+                    options: ["Array", "Linked List", "Heap", "Stack"],
+                    correct: 2
+                },
+                {
+                    question: "What does MVC stand for?",
+                    options: ["Model View Controller", "Multiple View Control", "Main View Component", "Master View Class"],
+                    correct: 0
+                },
+                {
+                    question: "Which algorithm is used for finding shortest path in a graph?",
+                    options: ["Binary Search", "Dijkstra's Algorithm", "Bubble Sort", "Linear Search"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of a load balancer?",
+                    options: ["Store data", "Distribute traffic", "Encrypt data", "Backup files"],
+                    correct: 1
+                },
+                {
+                    question: "Which database type is MongoDB?",
+                    options: ["Relational", "NoSQL", "Graph", "Hierarchical"],
+                    correct: 1
+                },
+                {
+                    question: "What does REST stand for in web services?",
+                    options: ["Representational State Transfer", "Remote State Transfer", "Relational State Transfer", "Rapid State Transfer"],
+                    correct: 0
+                },
+                {
+                    question: "Which programming paradigm does JavaScript primarily support?",
+                    options: ["Only Object-Oriented", "Only Functional", "Multi-paradigm", "Only Procedural"],
+                    correct: 2
+                },
+                {
+                    question: "What is the main advantage of microservices architecture?",
+                    options: ["Faster development", "Scalability and maintainability", "Lower cost", "Simpler deployment"],
+                    correct: 1
+                },
+                {
+                    question: "Which tool is commonly used for containerization?",
+                    options: ["Git", "Docker", "Jenkins", "Maven"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of CI/CD in software development?",
+                    options: ["Code storage", "Continuous Integration and Deployment", "Code compilation", "Bug tracking"],
+                    correct: 1
+                }
+            ],
+            Marketing: [
+                {
+                    question: "What does SEO stand for?",
+                    options: ["Search Engine Optimization", "Social Engine Optimization", "Search Engine Operation", "Social Engine Operation"],
+                    correct: 0
+                },
+                {
+                    question: "Which metric measures customer acquisition cost?",
+                    options: ["ROI", "CAC", "LTV", "CTR"],
+                    correct: 1
+                },
+                {
+                    question: "What is A/B testing used for?",
+                    options: ["Bug testing", "Performance testing", "Comparing two versions", "Security testing"],
+                    correct: 2
+                },
+                {
+                    question: "What does CRM stand for?",
+                    options: ["Customer Relationship Management", "Customer Revenue Management", "Customer Retention Management", "Customer Response Management"],
+                    correct: 0
+                },
+                {
+                    question: "Which social media platform is best for B2B marketing?",
+                    options: ["Instagram", "TikTok", "LinkedIn", "Snapchat"],
+                    correct: 2
+                },
+                {
+                    question: "What does CTR stand for in digital marketing?",
+                    options: ["Click Through Rate", "Customer Target Rate", "Content Transfer Rate", "Campaign Target Rate"],
+                    correct: 0
+                },
+                {
+                    question: "Which marketing funnel stage comes first?",
+                    options: ["Consideration", "Awareness", "Decision", "Retention"],
+                    correct: 1
+                },
+                {
+                    question: "What is the primary goal of content marketing?",
+                    options: ["Direct sales", "Brand awareness", "Provide value to audience", "Increase website traffic"],
+                    correct: 2
+                },
+                {
+                    question: "Which metric measures customer lifetime value?",
+                    options: ["CAC", "LTV", "ROI", "CPC"],
+                    correct: 1
+                },
+                {
+                    question: "What does PPC stand for?",
+                    options: ["Pay Per Click", "Price Per Customer", "Profit Per Campaign", "Page Per Click"],
+                    correct: 0
+                },
+                {
+                    question: "Which email marketing metric indicates engagement?",
+                    options: ["Delivery rate", "Open rate", "Bounce rate", "Unsubscribe rate"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of marketing automation?",
+                    options: ["Replace marketers", "Streamline repetitive tasks", "Increase costs", "Reduce quality"],
+                    correct: 1
+                },
+                {
+                    question: "Which social media metric measures engagement?",
+                    options: ["Followers", "Likes and comments", "Impressions", "Reach"],
+                    correct: 1
+                },
+                {
+                    question: "What does ROAS stand for?",
+                    options: ["Return on Ad Spend", "Rate of Ad Success", "Revenue on Ad Sales", "Ratio of Ad Spending"],
+                    correct: 0
+                },
+                {
+                    question: "Which marketing channel typically has the highest ROI?",
+                    options: ["Social media", "Email marketing", "Print advertising", "TV advertising"],
+                    correct: 1
+                },
+                {
+                    question: "What is the primary purpose of a landing page?",
+                    options: ["Provide company information", "Convert visitors", "Display products", "Share news"],
+                    correct: 1
+                },
+                {
+                    question: "Which Google Analytics metric shows website stickiness?",
+                    options: ["Page views", "Bounce rate", "Session duration", "New users"],
+                    correct: 2
+                },
+                {
+                    question: "What does SEM stand for?",
+                    options: ["Social Engine Marketing", "Search Engine Marketing", "Sales Engine Management", "System Engine Monitoring"],
+                    correct: 1
+                },
+                {
+                    question: "Which marketing approach focuses on individual customers?",
+                    options: ["Mass marketing", "Personalization", "Broadcast marketing", "Generic marketing"],
+                    correct: 1
+                },
+                {
+                    question: "What is the main benefit of influencer marketing?",
+                    options: ["Low cost", "Trust and credibility", "Easy measurement", "Quick results"],
+                    correct: 1
+                },
+                {
+                    question: "Which metric measures brand awareness?",
+                    options: ["Sales volume", "Market share", "Brand recall", "Customer satisfaction"],
+                    correct: 2
+                },
+                {
+                    question: "What is the purpose of retargeting ads?",
+                    options: ["Reach new audiences", "Re-engage previous visitors", "Increase ad spend", "Improve SEO"],
+                    correct: 1
+                }
+            ],
+            Sales: [
+                {
+                    question: "What is the most important skill in sales?",
+                    options: ["Product knowledge", "Active listening", "Presentation skills", "Negotiation"],
+                    correct: 1
+                },
+                {
+                    question: "What does CRM help with in sales?",
+                    options: ["Lead generation", "Customer tracking", "Sales forecasting", "All of the above"],
+                    correct: 3
+                },
+                {
+                    question: "What is a sales funnel?",
+                    options: ["A sales tool", "Customer journey visualization", "Sales report", "Marketing campaign"],
+                    correct: 1
+                },
+                {
+                    question: "What does closing mean in sales?",
+                    options: ["Ending a call", "Finalizing a deal", "Opening negotiations", "Following up"],
+                    correct: 1
+                },
+                {
+                    question: "What is lead qualification?",
+                    options: ["Training leads", "Evaluating potential customers", "Generating leads", "Converting leads"],
+                    correct: 1
+                },
+                {
+                    question: "What does BANT stand for in sales qualification?",
+                    options: ["Budget, Authority, Need, Timeline", "Business, Analysis, Network, Target", "Brand, Audience, Niche, Territory", "Buyer, Account, Negotiation, Terms"],
+                    correct: 0
+                },
+                {
+                    question: "Which sales methodology focuses on challenger selling?",
+                    options: ["SPIN Selling", "Challenger Sale", "Solution Selling", "Consultative Selling"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of a sales pipeline?",
+                    options: ["Store customer data", "Track deal progress", "Generate reports", "Calculate commissions"],
+                    correct: 1
+                },
+                {
+                    question: "What does upselling mean?",
+                    options: ["Selling to new customers", "Selling higher-value products", "Selling more quantity", "Selling at higher prices"],
+                    correct: 1
+                },
+                {
+                    question: "Which metric measures sales efficiency?",
+                    options: ["Revenue", "Conversion rate", "Number of calls", "Customer satisfaction"],
+                    correct: 1
+                },
+                {
+                    question: "What is the difference between a lead and a prospect?",
+                    options: ["No difference", "Lead is qualified, prospect is not", "Prospect is qualified, lead is not", "Lead is warmer than prospect"],
+                    correct: 2
+                },
+                {
+                    question: "What does objection handling involve?",
+                    options: ["Avoiding customer concerns", "Addressing customer concerns", "Ignoring objections", "Changing the subject"],
+                    correct: 1
+                },
+                {
+                    question: "Which closing technique asks for the sale directly?",
+                    options: ["Assumptive close", "Direct close", "Alternative close", "Summary close"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of follow-up in sales?",
+                    options: ["Annoy customers", "Build relationships", "Increase calls", "Meet quotas"],
+                    correct: 1
+                },
+                {
+                    question: "What does cross-selling mean?",
+                    options: ["Selling across territories", "Selling complementary products", "Selling to competitors", "Selling at crossroads"],
+                    correct: 1
+                },
+                {
+                    question: "Which sales stage comes after prospecting?",
+                    options: ["Closing", "Qualification", "Presentation", "Follow-up"],
+                    correct: 1
+                },
+                {
+                    question: "What is the main goal of a sales presentation?",
+                    options: ["Show product features", "Demonstrate value", "Impress customer", "Use all slides"],
+                    correct: 1
+                },
+                {
+                    question: "What does churn rate measure in sales?",
+                    options: ["New customer acquisition", "Customer loss rate", "Sales growth", "Revenue increase"],
+                    correct: 1
+                },
+                {
+                    question: "Which factor is most important in B2B sales?",
+                    options: ["Price", "Relationship", "Product features", "Company size"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of a sales quota?",
+                    options: ["Limit sales", "Set performance targets", "Reduce competition", "Control pricing"],
+                    correct: 1
+                },
+                {
+                    question: "What does LTV stand for in sales?",
+                    options: ["Lead Time Value", "Long Term Vision", "Lifetime Value", "Latest Technology Version"],
+                    correct: 2
+                },
+                {
+                    question: "Which approach works best for consultative selling?",
+                    options: ["Hard selling", "Problem-solving approach", "Feature dumping", "Price competition"],
+                    correct: 1
+                }
+            ],
+            HR: [
+                {
+                    question: "What is the primary purpose of performance appraisals?",
+                    options: ["Salary decisions", "Employee development", "Termination decisions", "All of the above"],
+                    correct: 3
+                },
+                {
+                    question: "What does HRIS stand for?",
+                    options: ["Human Resource Information System", "Human Resource Integration System", "Human Resource Implementation System", "Human Resource Intelligence System"],
+                    correct: 0
+                },
+                {
+                    question: "What is employee onboarding?",
+                    options: ["Hiring process", "Integration of new employees", "Training program", "Performance review"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of job analysis?",
+                    options: ["Determine salary", "Define job requirements", "Evaluate performance", "Plan training"],
+                    correct: 1
+                },
+                {
+                    question: "What does diversity and inclusion promote?",
+                    options: ["Competition", "Workplace equality", "Individual performance", "Cost reduction"],
+                    correct: 1
+                },
+                {
+                    question: "What is the main purpose of recruitment?",
+                    options: ["Fill positions", "Attract qualified candidates", "Reduce costs", "Meet quotas"],
+                    correct: 1
+                },
+                {
+                    question: "What does KPI stand for in HR?",
+                    options: ["Key Performance Indicator", "Knowledge Process Integration", "Key Process Improvement", "Knowledge Performance Index"],
+                    correct: 0
+                },
+                {
+                    question: "What is the purpose of exit interviews?",
+                    options: ["Punish leaving employees", "Gather feedback", "Reduce turnover", "Save costs"],
+                    correct: 1
+                },
+                {
+                    question: "What does employee engagement measure?",
+                    options: ["Work hours", "Emotional commitment", "Salary satisfaction", "Attendance"],
+                    correct: 1
+                },
+                {
+                    question: "What is the main goal of talent management?",
+                    options: ["Hire more people", "Develop and retain talent", "Reduce training costs", "Increase salaries"],
+                    correct: 1
+                },
+                {
+                    question: "What does succession planning involve?",
+                    options: ["Planning retirements", "Preparing future leaders", "Reducing workforce", "Changing policies"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of competency mapping?",
+                    options: ["Create job descriptions", "Identify skill gaps", "Set salaries", "Plan vacations"],
+                    correct: 1
+                },
+                {
+                    question: "What does 360-degree feedback include?",
+                    options: ["Manager feedback only", "Multiple source feedback", "Self-assessment only", "Peer feedback only"],
+                    correct: 1
+                },
+                {
+                    question: "What is the main benefit of flexible work arrangements?",
+                    options: ["Reduce office costs", "Improve work-life balance", "Increase supervision", "Standardize schedules"],
+                    correct: 1
+                },
+                {
+                    question: "What does organizational culture refer to?",
+                    options: ["Company policies", "Shared values and beliefs", "Office layout", "Dress code"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of training needs analysis?",
+                    options: ["Reduce training costs", "Identify skill gaps", "Evaluate trainers", "Plan schedules"],
+                    correct: 1
+                },
+                {
+                    question: "What does employee retention focus on?",
+                    options: ["Hiring new employees", "Keeping existing employees", "Reducing salaries", "Increasing workload"],
+                    correct: 1
+                },
+                {
+                    question: "What is the main goal of compensation management?",
+                    options: ["Reduce costs", "Attract and retain talent", "Increase profits", "Simplify payroll"],
+                    correct: 1
+                },
+                {
+                    question: "What does workforce planning involve?",
+                    options: ["Scheduling shifts", "Forecasting future needs", "Reducing headcount", "Planning parties"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of employee surveys?",
+                    options: ["Waste time", "Gather feedback", "Increase paperwork", "Meet compliance"],
+                    correct: 1
+                },
+                {
+                    question: "What does change management in HR focus on?",
+                    options: ["Changing policies", "Managing organizational transitions", "Changing office location", "Updating systems"],
+                    correct: 1
+                },
+                {
+                    question: "What is the main benefit of performance management systems?",
+                    options: ["Reduce paperwork", "Improve employee performance", "Save time", "Increase complexity"],
+                    correct: 1
+                }
+            ],
+            Finance: [
+                {
+                    question: "What does ROI stand for?",
+                    options: ["Return on Investment", "Rate of Interest", "Return on Income", "Rate of Investment"],
+                    correct: 0
+                },
+                {
+                    question: "What is cash flow?",
+                    options: ["Total revenue", "Money in and out of business", "Profit margin", "Investment return"],
+                    correct: 1
+                },
+                {
+                    question: "What is a balance sheet?",
+                    options: ["Income statement", "Financial position snapshot", "Cash flow statement", "Budget plan"],
+                    correct: 1
+                },
+                {
+                    question: "What does EBITDA represent?",
+                    options: ["Earnings before interest, taxes, depreciation, and amortization", "Estimated business income", "Expected business investment", "Evaluated business income"],
+                    correct: 0
+                },
+                {
+                    question: "What is working capital?",
+                    options: ["Total assets", "Current assets minus current liabilities", "Total revenue", "Net profit"],
+                    correct: 1
+                },
+                {
+                    question: "What does NPV stand for?",
+                    options: ["Net Present Value", "New Product Value", "Net Profit Value", "National Product Value"],
+                    correct: 0
+                },
+                {
+                    question: "What is the purpose of financial forecasting?",
+                    options: ["Record past transactions", "Predict future performance", "Calculate taxes", "Audit accounts"],
+                    correct: 1
+                },
+                {
+                    question: "What does liquidity measure?",
+                    options: ["Profitability", "Ability to pay short-term debts", "Long-term growth", "Market share"],
+                    correct: 1
+                },
+                {
+                    question: "What is the debt-to-equity ratio?",
+                    options: ["Assets divided by liabilities", "Debt divided by equity", "Revenue divided by expenses", "Profit divided by sales"],
+                    correct: 1
+                },
+                {
+                    question: "What does GAAP stand for?",
+                    options: ["Generally Accepted Accounting Principles", "Global Accounting Assessment Program", "General Audit and Accounting Procedures", "Government Approved Accounting Practices"],
+                    correct: 0
+                },
+                {
+                    question: "What is the purpose of budgeting?",
+                    options: ["Record expenses", "Plan and control finances", "Calculate profits", "Audit accounts"],
+                    correct: 1
+                },
+                {
+                    question: "What does IRR stand for?",
+                    options: ["Internal Rate of Return", "International Revenue Rate", "Investment Risk Ratio", "Income Recognition Rule"],
+                    correct: 0
+                },
+                {
+                    question: "What is depreciation?",
+                    options: ["Increase in asset value", "Decrease in asset value over time", "Tax calculation", "Profit measurement"],
+                    correct: 1
+                },
+                {
+                    question: "What does the current ratio measure?",
+                    options: ["Profitability", "Liquidity", "Efficiency", "Leverage"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of variance analysis?",
+                    options: ["Calculate taxes", "Compare actual vs budgeted", "Audit accounts", "Forecast sales"],
+                    correct: 1
+                },
+                {
+                    question: "What does CAPEX stand for?",
+                    options: ["Capital Expenditure", "Cash Expense", "Current Assets Expense", "Corporate Expenditure"],
+                    correct: 0
+                },
+                {
+                    question: "What is the gross profit margin?",
+                    options: ["Revenue minus expenses", "Gross profit divided by revenue", "Net profit divided by assets", "Sales minus costs"],
+                    correct: 1
+                },
+                {
+                    question: "What does accounts receivable represent?",
+                    options: ["Money owed to company", "Money company owes", "Cash in bank", "Inventory value"],
+                    correct: 0
+                },
+                {
+                    question: "What is the purpose of financial ratios?",
+                    options: ["Calculate taxes", "Analyze financial performance", "Record transactions", "Prepare budgets"],
+                    correct: 1
+                },
+                {
+                    question: "What does break-even point indicate?",
+                    options: ["Maximum profit", "No profit, no loss", "Minimum sales", "Maximum loss"],
+                    correct: 1
+                },
+                {
+                    question: "What is the time value of money concept?",
+                    options: ["Money loses value over time", "Money today is worth more than future money", "Money gains value over time", "Money has no time value"],
+                    correct: 1
+                },
+                {
+                    question: "What does cost of capital represent?",
+                    options: ["Total company costs", "Cost of borrowing money", "Operating expenses", "Marketing costs"],
+                    correct: 1
+                }
+            ],
+            Design: [
+                {
+                    question: "What does UX stand for?",
+                    options: ["User Experience", "User Extension", "Universal Experience", "Unified Experience"],
+                    correct: 0
+                },
+                {
+                    question: "What is the purpose of wireframing?",
+                    options: ["Final design", "Layout planning", "Color selection", "Typography"],
+                    correct: 1
+                },
+                {
+                    question: "What is the golden ratio in design?",
+                    options: ["1:1", "1:1.618", "1:2", "2:3"],
+                    correct: 1
+                },
+                {
+                    question: "What does responsive design ensure?",
+                    options: ["Fast loading", "Cross-device compatibility", "Good colors", "Nice fonts"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of user personas?",
+                    options: ["Design decoration", "Understanding target users", "Color schemes", "Layout planning"],
+                    correct: 1
+                },
+                {
+                    question: "What does UI stand for?",
+                    options: ["User Interface", "Universal Integration", "User Integration", "Unified Interface"],
+                    correct: 0
+                },
+                {
+                    question: "What is the purpose of A/B testing in design?",
+                    options: ["Test colors", "Compare design versions", "Test fonts", "Test images"],
+                    correct: 1
+                },
+                {
+                    question: "What does accessibility in design mean?",
+                    options: ["Easy to find", "Usable by people with disabilities", "Fast loading", "Mobile friendly"],
+                    correct: 1
+                },
+                {
+                    question: "What is the rule of thirds in design?",
+                    options: ["Use three colors", "Divide layout into thirds", "Use three fonts", "Three design elements"],
+                    correct: 1
+                },
+                {
+                    question: "What does white space (negative space) provide?",
+                    options: ["Saves ink", "Improves readability", "Reduces cost", "Fills empty areas"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of design thinking?",
+                    options: ["Think about design", "Problem-solving methodology", "Design philosophy", "Creative thinking"],
+                    correct: 1
+                },
+                {
+                    question: "What does contrast achieve in design?",
+                    options: ["Makes things different", "Creates visual hierarchy", "Adds colors", "Increases size"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of user journey mapping?",
+                    options: ["Plan travel routes", "Understand user interactions", "Create maps", "Design navigation"],
+                    correct: 1
+                },
+                {
+                    question: "What does typography refer to?",
+                    options: ["Type of graphics", "Art of arranging text", "Printing process", "Font creation"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of prototyping?",
+                    options: ["Final product", "Test ideas early", "Save money", "Impress clients"],
+                    correct: 1
+                },
+                {
+                    question: "What does color theory help with?",
+                    options: ["Choosing random colors", "Understanding color relationships", "Painting techniques", "Color printing"],
+                    correct: 1
+                },
+                {
+                    question: "What is the difference between serif and sans-serif fonts?",
+                    options: ["Size difference", "Serif has decorative strokes", "Color difference", "Language difference"],
+                    correct: 1
+                },
+                {
+                    question: "What does information architecture involve?",
+                    options: ["Building design", "Organizing content structure", "Computer architecture", "Data storage"],
+                    correct: 1
+                },
+                {
+                    question: "What is the purpose of usability testing?",
+                    options: ["Test durability", "Evaluate user experience", "Test functionality", "Check performance"],
+                    correct: 1
+                },
+                {
+                    question: "What does visual hierarchy achieve?",
+                    options: ["Organizes management", "Guides user attention", "Creates levels", "Establishes order"],
+                    correct: 1
+                },
+                {
+                    question: "What is the mobile-first approach?",
+                    options: ["Design for mobile devices first", "Mobile phones are priority", "Start with mobile apps", "Focus on mobile users"],
+                    correct: 0
+                },
+                {
+                    question: "What does brand consistency ensure?",
+                    options: ["Same products", "Unified brand experience", "Consistent pricing", "Regular updates"],
+                    correct: 1
+                }
+            ]
+        };
+
+        // Login functionality
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (users[username] && users[username].password === password) {
+                currentUser = users[username].name;
+                userRole = users[username].role;
+                
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                document.getElementById('currentUser').textContent = currentUser;
+                
+                // Initialize data and show appropriate tabs
+                initializeData();
+                
+                if (userRole === 'candidate') {
+                    // Show limited tabs for candidates
+                    showCandidateView();
+                } else if (userRole === 'employee') {
+                    // Show employee-specific tabs
+                    showEmployeeView();
+                } else {
+                    showTab('candidates');
+                }
+            } else {
+                alert('Invalid credentials. Please try the demo credentials provided.');
+            }
+        });
+
+        // Registration functionality
+        document.getElementById('registrationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const fullName = document.getElementById('regFullName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const username = document.getElementById('regUsername').value.trim();
+            const password = document.getElementById('regPassword').value;
+            const confirmPassword = document.getElementById('regConfirmPassword').value;
+            const role = document.getElementById('regRole').value;
+            
+            // Enhanced validation
+            if (!fullName) {
+                alert('Please enter your full name!');
+                return;
+            }
+            
+            if (!email) {
+                alert('Please enter your email address!');
+                return;
+            }
+            
+            if (!username) {
+                alert('Please choose a username!');
+                return;
+            }
+            
+            if (!password) {
+                alert('Please create a password!');
+                return;
+            }
+            
+            if (!role) {
+                alert('Please select your role!');
+                return;
+            }
+            
+            if (password !== confirmPassword) {
+                alert('Passwords do not match! Please check and try again.');
+                return;
+            }
+            
+            if (password.length < 6) {
+                alert('Password must be at least 6 characters long!');
+                return;
+            }
+            
+            if (username.length < 3) {
+                alert('Username must be at least 3 characters long!');
+                return;
+            }
+            
+            // Email format validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                alert('Please enter a valid email address!');
+                return;
+            }
+            
+            // Load existing users from localStorage
+            const existingUsers = JSON.parse(localStorage.getItem('payrollUsers')) || {};
+            
+            if (existingUsers[username]) {
+                alert('Username already exists! Please choose a different username.');
+                return;
+            }
+            
+            // Check if email already exists
+            const emailExists = Object.values(existingUsers).some(user => user.email === email);
+            if (emailExists) {
+                alert('Email already registered! Please use a different email.');
+                return;
+            }
+            
+            // Create new user
+            existingUsers[username] = {
+                password: password,
+                role: role,
+                name: fullName,
+                email: email,
+                createdAt: new Date().toISOString()
+            };
+            
+            // Update global users object
+            users = existingUsers;
+            
+            // Save to localStorage
+            try {
+                localStorage.setItem('payrollUsers', JSON.stringify(users));
+                console.log('User saved successfully:', username);
+            } catch (error) {
+                console.error('Error saving user:', error);
+                alert('Error creating account. Please try again.');
+                return;
+            }
+            
+            alert(`Account created successfully for ${fullName}! You can now login with your credentials.`);
+            showLogin();
+            
+            // Pre-fill login form
+            document.getElementById('username').value = username;
+            document.getElementById('password').value = '';
+            
+            // Clear registration form
+            this.reset();
+        });
+
+        function showRegistration() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('registrationScreen').classList.remove('hidden');
+        }
+
+        function showLogin() {
+            document.getElementById('registrationScreen').classList.add('hidden');
+            document.getElementById('loginScreen').classList.remove('hidden');
+        }
+        
+        function showUserDebugInfo() {
+            const userCount = Object.keys(users).length;
+            const userList = Object.keys(users).join(', ');
+            alert(`Total Users: ${userCount}\nUsernames: ${userList}\n\nYou can create a new account or use demo credentials.`);
+        }
+
+        function logout() {
+            currentUser = null;
+            userRole = null;
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('loginForm').reset();
+        }
+
+        function showCandidateView() {
+            // Hide HR-specific tabs for candidates
+            const hrTabs = ['employeesTab', 'payrollTab', 'reportsTab'];
+            hrTabs.forEach(tabId => {
+                document.getElementById(tabId).style.display = 'none';
+            });
+            showTab('qualifications');
+        }
+
+        function showEmployeeView() {
+            // Hide HR-specific tabs for employees, show relevant ones
+            const hiddenTabs = ['candidatesTab', 'qualificationsTab', 'aptitudeTab', 'evaluationTab', 'employeesTab', 'reportsTab'];
+            const visibleTabs = ['payrollTab', 'instructionsTab', 'helpTab'];
+            
+            hiddenTabs.forEach(tabId => {
+                document.getElementById(tabId).style.display = 'none';
+            });
+            
+            visibleTabs.forEach(tabId => {
+                document.getElementById(tabId).style.display = 'block';
+            });
+            
+            showTab('payroll');
+        }
+
+        // Initialize sample data
+        function initializeData() {
+            candidates = [
+                { id: 1, name: 'Alice Johnson', email: 'alice@email.com', phone: '555-0101', field: 'Engineering', status: 'Applied', totalScore: 0 },
+                { id: 2, name: 'Bob Smith', email: 'bob@email.com', phone: '555-0102', field: 'Marketing', status: 'Testing', totalScore: 0 },
+                { id: 3, name: 'Carol Davis', email: 'carol@email.com', phone: '555-0103', field: 'Sales', status: 'Interview', totalScore: 0 }
+            ];
+            
+            employees = [
+                { id: 'EMP001', name: 'John Smith', department: 'Engineering', position: 'Software Developer', hourlyRate: 45.00 },
+                { id: 'EMP002', name: 'Sarah Johnson', department: 'Marketing', position: 'Marketing Manager', hourlyRate: 38.50 }
+            ];
+            
+            updateAllLists();
+        }
+
+        // Tab functionality
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('[id$="Tab"]').forEach(tab => {
+                tab.classList.remove('text-blue-600', 'border-b-2', 'border-blue-600');
+                tab.classList.add('text-gray-500');
+            });
+            
+            // Show selected tab content
+            document.getElementById(tabName + 'Content').classList.remove('hidden');
+            
+            // Add active class to selected tab
+            const activeTab = document.getElementById(tabName + 'Tab');
+            activeTab.classList.remove('text-gray-500');
+            activeTab.classList.add('text-blue-600', 'border-b-2', 'border-blue-600');
+            
+            // Update content based on tab
+            if (tabName === 'reports') {
+                updateReports();
+            }
+        }
+
+        // Candidate management
+        document.getElementById('candidateForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const candidate = {
+                id: Date.now(),
+                name: document.getElementById('candidateName').value,
+                email: document.getElementById('candidateEmail').value,
+                phone: document.getElementById('candidatePhone').value,
+                field: document.getElementById('appliedField').value,
+                status: document.getElementById('candidateStatus').value,
+                totalScore: 0
+            };
+            
+            candidates.push(candidate);
+            updateCandidateList();
+            updateCandidateSelects();
+            this.reset();
+            
+            alert('Candidate added successfully!');
+        });
+
+        function updateCandidateList() {
+            const tbody = document.getElementById('candidateList');
+            tbody.innerHTML = '';
+            
+            candidates.forEach(candidate => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100 hover:bg-gray-50';
+                
+                const statusColor = {
+                    'Applied': 'bg-blue-100 text-blue-800',
+                    'Screening': 'bg-yellow-100 text-yellow-800',
+                    'Interview': 'bg-purple-100 text-purple-800',
+                    'Testing': 'bg-orange-100 text-orange-800',
+                    'Hired': 'bg-green-100 text-green-800',
+                    'Rejected': 'bg-red-100 text-red-800'
+                };
+                
+                row.innerHTML = `
+                    <td class="py-3 px-4">${candidate.name}</td>
+                    <td class="py-3 px-4">${candidate.email}</td>
+                    <td class="py-3 px-4">${candidate.field}</td>
+                    <td class="py-3 px-4">
+                        <span class="px-2 py-1 rounded-full text-xs font-medium ${statusColor[candidate.status] || 'bg-gray-100 text-gray-800'}">
+                            ${candidate.status}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4">${candidate.totalScore}/100</td>
+                    <td class="py-3 px-4">
+                        <button onclick="removeCandidate(${candidate.id})" class="text-red-600 hover:text-red-800 text-sm font-medium">
+                            Remove
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function removeCandidate(candidateId) {
+            if (confirm('Are you sure you want to remove this candidate?')) {
+                candidates = candidates.filter(c => c.id !== candidateId);
+                updateCandidateList();
+                updateCandidateSelects();
+            }
+        }
+
+        function updateCandidateSelects() {
+            const selects = ['qualificationCandidate', 'testCandidate', 'evaluationCandidate'];
+            
+            selects.forEach(selectId => {
+                const select = document.getElementById(selectId);
+                select.innerHTML = '<option value="">Choose a candidate...</option>';
+                
+                candidates.forEach(candidate => {
+                    const option = document.createElement('option');
+                    option.value = candidate.id;
+                    option.textContent = `${candidate.name} (${candidate.field})`;
+                    select.appendChild(option);
+                });
+            });
+        }
+
+        // Qualification management
+        document.getElementById('qualificationForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const qualification = {
+                candidateId: parseInt(document.getElementById('qualificationCandidate').value),
+                educationLevel: document.getElementById('educationLevel').value,
+                degreeType: document.getElementById('degreeType').value,
+                university: document.getElementById('university').value,
+                instituteName: document.getElementById('instituteName').value,
+                schoolName: document.getElementById('schoolName').value,
+                fieldOfStudy: document.getElementById('fieldOfStudy').value,
+                yearsExperience: parseInt(document.getElementById('yearsExperience').value),
+                skills: document.getElementById('skills').value.split(',').map(s => s.trim()),
+                learningPlatforms: document.getElementById('learningPlatforms').value,
+                previousCompanies: document.getElementById('previousCompanies').value,
+                gpa: parseFloat(document.getElementById('gpa').value) || 0
+            };
+            
+            // Remove existing qualification for this candidate
+            qualifications = qualifications.filter(q => q.candidateId !== qualification.candidateId);
+            qualifications.push(qualification);
+            
+            updateQualificationsList();
+            this.reset();
+            
+            alert('Qualification saved successfully!');
+        });
+
+        function updateQualificationsList() {
+            const container = document.getElementById('qualificationsList');
+            container.innerHTML = '';
+            
+            if (qualifications.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No qualifications recorded yet</p>';
+                return;
+            }
+            
+            qualifications.forEach(qual => {
+                const candidate = candidates.find(c => c.id === qual.candidateId);
+                if (!candidate) return;
+                
+                const div = document.createElement('div');
+                div.className = 'p-4 border border-gray-200 rounded-lg';
+                div.innerHTML = `
+                    <h4 class="font-medium text-gray-800 mb-2">${candidate.name}</h4>
+                    <div class="text-sm text-gray-600 space-y-1">
+                        <p><strong>Education:</strong> ${qual.educationLevel} in ${qual.fieldOfStudy} (${qual.degreeType})</p>
+                        <p><strong>University:</strong> ${qual.university}</p>
+                        <p><strong>Institute:</strong> ${qual.instituteName}</p>
+                        ${qual.schoolName ? `<p><strong>School:</strong> ${qual.schoolName}</p>` : ''}
+                        <p><strong>Experience:</strong> ${qual.yearsExperience} years</p>
+                        <p><strong>GPA:</strong> ${qual.gpa}</p>
+                        <p><strong>Skills:</strong> ${qual.skills.join(', ')}</p>
+                        ${qual.learningPlatforms ? `<p><strong>Learning Platforms:</strong> ${qual.learningPlatforms}</p>` : ''}
+                        ${qual.previousCompanies ? `<p><strong>Previous:</strong> ${qual.previousCompanies}</p>` : ''}
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Aptitude test functionality
+        function startTest() {
+            const candidateId = document.getElementById('testCandidate').value;
+            const testType = document.getElementById('testType').value;
+            
+            if (!candidateId) {
+                alert('Please select a candidate');
+                return;
+            }
+            
+            currentTest = {
+                candidateId: parseInt(candidateId),
+                testType: testType,
+                questions: testQuestions[testType] || [],
+                answers: [],
+                startTime: new Date()
+            };
+            
+            currentQuestionIndex = 0;
+            
+            document.getElementById('testInterface').classList.remove('hidden');
+            document.getElementById('testTitle').textContent = `${testType} Aptitude Test`;
+            document.getElementById('totalQuestions').textContent = currentTest.questions.length;
+            
+            showQuestion();
+        }
+
+        function showQuestion() {
+            if (!currentTest || currentQuestionIndex >= currentTest.questions.length) {
+                finishTest();
+                return;
+            }
+            
+            const question = currentTest.questions[currentQuestionIndex];
+            document.getElementById('currentQuestion').textContent = currentQuestionIndex + 1;
+            
+            const container = document.getElementById('questionContainer');
+            container.innerHTML = `
+                <div class="mb-4">
+                    <h3 class="text-lg font-medium text-gray-800 mb-4">${question.question}</h3>
+                    <div class="space-y-2">
+                        ${question.options.map((option, index) => `
+                            <label class="flex items-center p-3 border border-gray-200 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <input type="radio" name="answer" value="${index}" class="mr-3">
+                                <span>${option}</span>
+                            </label>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+            
+            // Set previous answer if exists
+            if (currentTest.answers[currentQuestionIndex] !== undefined) {
+                const radio = container.querySelector(`input[value="${currentTest.answers[currentQuestionIndex]}"]`);
+                if (radio) radio.checked = true;
+            }
+            
+            // Update navigation buttons
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            document.getElementById('nextBtn').textContent = 
+                currentQuestionIndex === currentTest.questions.length - 1 ? 'Finish Test' : 'Next';
+        }
+
+        function nextQuestion() {
+            // Save current answer
+            const selectedAnswer = document.querySelector('input[name="answer"]:checked');
+            if (selectedAnswer) {
+                currentTest.answers[currentQuestionIndex] = parseInt(selectedAnswer.value);
+            }
+            
+            if (currentQuestionIndex === currentTest.questions.length - 1) {
+                finishTest();
+            } else {
+                currentQuestionIndex++;
+                showQuestion();
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                showQuestion();
+            }
+        }
+
+        function finishTest() {
+            if (!currentTest) return;
+            
+            // Calculate score
+            let correctAnswers = 0;
+            currentTest.questions.forEach((question, index) => {
+                if (currentTest.answers[index] === question.correct) {
+                    correctAnswers++;
+                }
+            });
+            
+            const score = Math.round((correctAnswers / currentTest.questions.length) * 100);
+            
+            // Save test result
+            const testResult = {
+                candidateId: currentTest.candidateId,
+                testType: currentTest.testType,
+                score: score,
+                correctAnswers: correctAnswers,
+                totalQuestions: currentTest.questions.length,
+                date: new Date().toISOString().split('T')[0]
+            };
+            
+            testScores.push(testResult);
+            
+            // Show results
+            document.getElementById('testInterface').classList.add('hidden');
+            document.getElementById('testResults').classList.remove('hidden');
+            
+            const candidate = candidates.find(c => c.id === currentTest.candidateId);
+            document.getElementById('resultsContent').innerHTML = `
+                <div class="text-center mb-6">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-2">${candidate.name}</h3>
+                    <p class="text-gray-600">${currentTest.testType} Test Results</p>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="text-center p-4 bg-blue-50 rounded-lg">
+                        <div class="text-3xl font-bold text-blue-600">${score}%</div>
+                        <div class="text-sm text-blue-600">Overall Score</div>
+                    </div>
+                    <div class="text-center p-4 bg-green-50 rounded-lg">
+                        <div class="text-3xl font-bold text-green-600">${correctAnswers}/${currentTest.questions.length}</div>
+                        <div class="text-sm text-green-600">Correct Answers</div>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button onclick="closeTestResults()" class="bg-blue-600 text-white py-2 px-6 rounded-lg hover:bg-blue-700 transition duration-200">
+                        Close Results
+                    </button>
+                </div>
+            `;
+            
+            updateTestHistory();
+            currentTest = null;
+        }
+
+        function closeTestResults() {
+            document.getElementById('testResults').classList.add('hidden');
+        }
+
+        function updateTestHistory() {
+            const container = document.getElementById('testHistory');
+            container.innerHTML = '';
+            
+            if (testScores.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No test history yet</p>';
+                return;
+            }
+            
+            testScores.slice(-5).reverse().forEach(test => {
+                const candidate = candidates.find(c => c.id === test.candidateId);
+                if (!candidate) return;
+                
+                const div = document.createElement('div');
+                div.className = 'p-3 border border-gray-200 rounded-lg';
+                div.innerHTML = `
+                    <div class="flex justify-between items-center">
+                        <div>
+                            <h4 class="font-medium text-gray-800">${candidate.name}</h4>
+                            <p class="text-sm text-gray-600">${test.testType} Test</p>
+                            <p class="text-xs text-gray-500">${test.date}</p>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-lg font-bold ${test.score >= 70 ? 'text-green-600' : test.score >= 50 ? 'text-yellow-600' : 'text-red-600'}">${test.score}%</div>
+                            <div class="text-xs text-gray-500">${test.correctAnswers}/${test.totalQuestions}</div>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Evaluation functionality with market-based salary calculation
+        function calculateScore() {
+            const candidateId = parseInt(document.getElementById('evaluationCandidate').value);
+            if (!candidateId) {
+                document.getElementById('evaluationDetails').classList.add('hidden');
+                document.getElementById('candidateInfo').classList.add('hidden');
+                document.getElementById('fresherResults').classList.add('hidden');
+                document.getElementById('experiencedResults').classList.add('hidden');
+                return;
+            }
+            
+            const candidate = candidates.find(c => c.id === candidateId);
+            const qualification = qualifications.find(q => q.candidateId === candidateId);
+            const testScore = testScores.find(t => t.candidateId === candidateId);
+            
+            if (!candidate) {
+                alert('Candidate not found');
+                return;
+            }
+
+            // Show candidate info
+            document.getElementById('candidateDetails').innerHTML = `
+                <p><strong>Name:</strong> ${candidate.name}</p>
+                <p><strong>Email:</strong> ${candidate.email}</p>
+                <p><strong>Field:</strong> ${candidate.field}</p>
+                <p><strong>Status:</strong> ${candidate.status}</p>
+            `;
+            document.getElementById('candidateInfo').classList.remove('hidden');
+            
+            if (!qualification) {
+                alert('Please add qualifications for this candidate first');
+                return;
+            }
+            
+            // Calculate education score (0-25) with university multiplier
+            const educationScores = {
+                'High School': 10,
+                'Bachelor\'s': 15,
+                'Master\'s': 20,
+                'PhD': 25,
+                'Certification': 12
+            };
+            let educationScore = educationScores[qualification.educationLevel] || 0;
+            
+            // Apply university multiplier
+            const universityMultiplier = universityMultipliers[qualification.university] || 1.0;
+            educationScore = Math.min(25, Math.round(educationScore * universityMultiplier));
+            
+            // Apply degree type modifier
+            const degreeTypeModifier = qualification.degreeType === 'Regular' ? 1.0 : 0.85;
+            educationScore = Math.round(educationScore * degreeTypeModifier);
+            
+            // Calculate experience score (0-25)
+            const experienceScore = Math.min(25, qualification.yearsExperience * 2.5);
+            
+            // Calculate skills score (0-25)
+            const skillsScore = Math.min(25, qualification.skills.length * 3);
+            
+            // Calculate aptitude score (0-25)
+            const aptitudeScore = testScore ? Math.round(testScore.score * 0.25) : 0;
+            
+            const totalScore = educationScore + experienceScore + skillsScore + aptitudeScore;
+            
+            // Update candidate's total score
+            candidate.totalScore = totalScore;
+            
+            // Calculate market-based salary with university prestige
+            const fieldSalaries = marketSalaries[candidate.field] || marketSalaries.Engineering;
+            let baseSalary;
+            
+            // Determine experience level
+            const isFresher = qualification.yearsExperience <= 2;
+            if (qualification.yearsExperience <= 1) {
+                baseSalary = fieldSalaries.fresher;
+            } else if (qualification.yearsExperience <= 4) {
+                baseSalary = fieldSalaries.experienced;
+            } else {
+                baseSalary = fieldSalaries.senior;
+            }
+            
+            // Apply university prestige to base salary
+            baseSalary = Math.round(baseSalary * universityMultiplier);
+            
+            // Calculate performance bonuses
+            let educationBonus, skillsBonus, aptitudeBonus;
+            
+            if (isFresher) {
+                // Fresher evaluation (Education weighted more heavily)
+                educationBonus = (educationScore / 25) * 0.25; // Up to 25% for education
+                skillsBonus = (skillsScore / 25) * 0.20; // Up to 20% for skills
+                aptitudeBonus = (aptitudeScore / 25) * 0.15; // Up to 15% for aptitude
+            } else {
+                // Experienced evaluation (Experience weighted more heavily)
+                educationBonus = (educationScore / 25) * 0.10; // Up to 10% for education
+                skillsBonus = (skillsScore / 25) * 0.25; // Up to 25% for skills
+                aptitudeBonus = (aptitudeScore / 25) * 0.20; // Up to 20% for aptitude
+            }
+            
+            const totalBonus = educationBonus + skillsBonus + aptitudeBonus;
+            const finalSalary = Math.round(baseSalary * (1 + totalBonus));
+            
+            // Convert to INR
+            const salaryINR = Math.round(finalSalary * USD_TO_INR);
+            
+            // Get job platform recommendations
+            let platformRecommendation;
+            if (totalScore >= 80) {
+                platformRecommendation = jobPlatforms.excellent;
+            } else if (totalScore >= 60) {
+                platformRecommendation = jobPlatforms.good;
+            } else if (totalScore >= 40) {
+                platformRecommendation = jobPlatforms.average;
+            } else {
+                platformRecommendation = jobPlatforms.needsImprovement;
+            }
+            
+            // Display results
+            document.getElementById('educationScore').textContent = `${educationScore}/25`;
+            document.getElementById('experienceScore').textContent = `${experienceScore}/25`;
+            document.getElementById('skillsScore').textContent = `${skillsScore}/25`;
+            document.getElementById('aptitudeScore').textContent = `${aptitudeScore}/25`;
+            document.getElementById('totalScore').textContent = `${totalScore}/100`;
+            document.getElementById('estimatedSalary').textContent = `$${finalSalary.toLocaleString()}`;
+            document.getElementById('estimatedSalaryINR').textContent = `₹${salaryINR.toLocaleString()}`;
+            document.getElementById('salaryBreakdown').textContent = `Base: $${baseSalary.toLocaleString()} + ${Math.round(totalBonus * 100)}% performance bonus`;
+            
+            // Show appropriate evaluation section
+            if (isFresher) {
+                document.getElementById('fresherDetails').innerHTML = `
+                    <p><strong>Education Focus:</strong> ${Math.round(educationBonus * 100)}% bonus from ${qualification.university}</p>
+                    <p><strong>Skills Portfolio:</strong> ${qualification.skills.length} skills listed</p>
+                    <p><strong>Test Performance:</strong> ${testScore ? testScore.score + '%' : 'Not taken'}</p>
+                    <p><strong>Recommended Platforms:</strong> ${platformRecommendation.platforms.slice(0, 2).join(', ')}</p>
+                    <p class="font-semibold mt-2">Fresher Package: $${finalSalary.toLocaleString()} (₹${Math.round(salaryINR/12).toLocaleString()}/month)</p>
+                `;
+                document.getElementById('fresherResults').classList.remove('hidden');
+                document.getElementById('experiencedResults').classList.add('hidden');
+            } else {
+                document.getElementById('experiencedDetails').innerHTML = `
+                    <p><strong>Experience Value:</strong> ${qualification.yearsExperience} years in ${candidate.field}</p>
+                    <p><strong>Advanced Skills:</strong> ${qualification.skills.length} technical skills</p>
+                    <p><strong>Previous Companies:</strong> ${qualification.previousCompanies || 'Not specified'}</p>
+                    <p><strong>Test Performance:</strong> ${testScore ? testScore.score + '%' : 'Not taken'}</p>
+                    <p><strong>Recommended Platforms:</strong> ${platformRecommendation.platforms.slice(0, 2).join(', ')}</p>
+                    <p class="font-semibold mt-2">Experienced Package: $${finalSalary.toLocaleString()} (₹${Math.round(salaryINR/12).toLocaleString()}/month)</p>
+                `;
+                document.getElementById('experiencedResults').classList.remove('hidden');
+                document.getElementById('fresherResults').classList.add('hidden');
+            }
+            
+            document.getElementById('evaluationDetails').classList.remove('hidden');
+            updateCandidateList();
+        }
+
+        function hireCandidateFromEvaluation() {
+            const candidateId = parseInt(document.getElementById('evaluationCandidate').value);
+            const candidate = candidates.find(c => c.id === candidateId);
+            
+            if (!candidate) return;
+            
+            // Calculate hourly rate from estimated salary
+            const estimatedSalary = parseInt(document.getElementById('estimatedSalary').textContent.replace(/[$,]/g, ''));
+            const hourlyRate = Math.round((estimatedSalary / 2080) * 100) / 100; // 2080 work hours per year
+            
+            const employee = {
+                id: `EMP${String(employees.length + 1).padStart(3, '0')}`,
+                name: candidate.name,
+                department: candidate.field,
+                position: `${candidate.field} Specialist`,
+                hourlyRate: hourlyRate
+            };
+            
+            employees.push(employee);
+            candidate.status = 'Hired';
+            
+            updateEmployeeList();
+            updatePayrollEmployeeSelect();
+            updateCandidateList();
+            
+            alert(`${candidate.name} has been hired successfully! Employee ID: ${employee.id}`);
+        }
+
+        // Employee management (existing functionality)
+        document.getElementById('employeeForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const employee = {
+                id: document.getElementById('employeeId').value,
+                name: document.getElementById('employeeName').value,
+                department: document.getElementById('department').value,
+                position: document.getElementById('position').value,
+                hourlyRate: parseFloat(document.getElementById('hourlyRate').value)
+            };
+            
+            if (employees.find(emp => emp.id === employee.id)) {
+                alert('Employee ID already exists!');
+                return;
+            }
+            
+            employees.push(employee);
+            updateEmployeeList();
+            updatePayrollEmployeeSelect();
+            this.reset();
+            
+            alert('Employee added successfully!');
+        });
+
+        function updateEmployeeList() {
+            const tbody = document.getElementById('employeeList');
+            tbody.innerHTML = '';
+            
+            employees.forEach(employee => {
+                const row = document.createElement('tr');
+                row.className = 'border-b border-gray-100 hover:bg-gray-50';
+                row.innerHTML = `
+                    <td class="py-3 px-4">${employee.name}</td>
+                    <td class="py-3 px-4">${employee.id}</td>
+                    <td class="py-3 px-4">${employee.department}</td>
+                    <td class="py-3 px-4">${employee.position}</td>
+                    <td class="py-3 px-4">$${employee.hourlyRate.toFixed(2)}</td>
+                    <td class="py-3 px-4">
+                        <button onclick="removeEmployee('${employee.id}')" class="text-red-600 hover:text-red-800 text-sm font-medium">
+                            Remove
+                        </button>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function removeEmployee(employeeId) {
+            if (confirm('Are you sure you want to remove this employee?')) {
+                employees = employees.filter(emp => emp.id !== employeeId);
+                updateEmployeeList();
+                updatePayrollEmployeeSelect();
+            }
+        }
+
+        function updatePayrollEmployeeSelect() {
+            const select = document.getElementById('payrollEmployee');
+            select.innerHTML = '<option value="">Choose an employee...</option>';
+            
+            employees.forEach(employee => {
+                const option = document.createElement('option');
+                option.value = employee.id;
+                option.textContent = `${employee.name} (${employee.id})`;
+                select.appendChild(option);
+            });
+        }
+
+        // Payroll functionality (existing)
+        document.getElementById('payrollForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const employeeId = document.getElementById('payrollEmployee').value;
+            const hoursWorked = parseFloat(document.getElementById('hoursWorked').value);
+            const overtimeHours = parseFloat(document.getElementById('overtimeHours').value) || 0;
+            const bonus = parseFloat(document.getElementById('bonus').value) || 0;
+            
+            if (!employeeId) {
+                alert('Please select an employee');
+                return;
+            }
+            
+            const employee = employees.find(emp => emp.id === employeeId);
+            if (!employee) {
+                alert('Employee not found');
+                return;
+            }
+            
+            const regularHours = Math.min(hoursWorked, 40);
+            const actualOvertimeHours = Math.max(0, hoursWorked - 40) + overtimeHours;
+            
+            const regularPay = regularHours * employee.hourlyRate;
+            const overtimePay = actualOvertimeHours * employee.hourlyRate * 1.5;
+            const grossPay = regularPay + overtimePay + bonus;
+            const taxDeduction = grossPay * 0.2;
+            const netPay = grossPay - taxDeduction;
+            
+            document.getElementById('regularHours').textContent = regularHours.toFixed(1);
+            document.getElementById('regularPay').textContent = `$${regularPay.toFixed(2)}`;
+            document.getElementById('overtimePay').textContent = `$${overtimePay.toFixed(2)}`;
+            document.getElementById('bonusAmount').textContent = `$${bonus.toFixed(2)}`;
+            document.getElementById('grossPay').textContent = `$${grossPay.toFixed(2)}`;
+            document.getElementById('taxDeduction').textContent = `$${taxDeduction.toFixed(2)}`;
+            document.getElementById('netPay').textContent = `$${netPay.toFixed(2)}`;
+            
+            document.getElementById('payrollResult').classList.remove('hidden');
+            
+            window.currentPayrollCalculation = {
+                employee: employee,
+                payPeriod: document.getElementById('payPeriod').value,
+                hoursWorked: hoursWorked,
+                overtimeHours: actualOvertimeHours,
+                bonus: bonus,
+                regularPay: regularPay,
+                overtimePay: overtimePay,
+                grossPay: grossPay,
+                taxDeduction: taxDeduction,
+                netPay: netPay
+            };
+        });
+
+        function savePayroll() {
+            if (!window.currentPayrollCalculation) {
+                alert('No payroll calculation to save');
+                return;
+            }
+            
+            const record = {
+                ...window.currentPayrollCalculation,
+                date: new Date().toISOString().split('T')[0],
+                id: Date.now()
+            };
+            
+            payrollRecords.unshift(record);
+            updatePayrollRecords();
+            
+            alert('Payroll record saved successfully!');
+            
+            document.getElementById('payrollForm').reset();
+            document.getElementById('payrollResult').classList.add('hidden');
+            window.currentPayrollCalculation = null;
+        }
+
+        function updatePayrollRecords() {
+            const container = document.getElementById('payrollRecords');
+            container.innerHTML = '';
+            
+            if (payrollRecords.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No payroll records yet</p>';
+                return;
+            }
+            
+            payrollRecords.slice(0, 5).forEach(record => {
+                const div = document.createElement('div');
+                div.className = 'p-4 border border-gray-200 rounded-lg';
+                div.innerHTML = `
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="font-medium text-gray-800">${record.employee.name}</h4>
+                            <p class="text-sm text-gray-600">${record.payPeriod}</p>
+                            <p class="text-sm text-gray-600">${record.hoursWorked}h worked</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="font-semibold text-green-600">$${record.netPay.toFixed(2)}</p>
+                            <p class="text-xs text-gray-500">${record.date}</p>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Reports functionality
+        function updateReports() {
+            // Update summary cards
+            document.getElementById('totalCandidates').textContent = candidates.length;
+            
+            const hiredCount = candidates.filter(c => c.status === 'Hired').length;
+            document.getElementById('totalHired').textContent = hiredCount;
+            
+            const inProcessCount = candidates.filter(c => ['Applied', 'Screening', 'Interview', 'Testing'].includes(c.status)).length;
+            document.getElementById('totalInProcess').textContent = inProcessCount;
+            
+            const avgScore = candidates.length > 0 ? 
+                Math.round(candidates.reduce((sum, c) => sum + c.totalScore, 0) / candidates.length) : 0;
+            document.getElementById('avgScore').textContent = avgScore;
+            
+            updateFieldPerformance();
+            updateRecentActivity();
+        }
+
+        function updateFieldPerformance() {
+            const container = document.getElementById('fieldPerformance');
+            container.innerHTML = '';
+            
+            const fields = {};
+            candidates.forEach(candidate => {
+                if (!fields[candidate.field]) {
+                    fields[candidate.field] = { total: 0, hired: 0, avgScore: 0, totalScore: 0 };
+                }
+                fields[candidate.field].total++;
+                fields[candidate.field].totalScore += candidate.totalScore;
+                if (candidate.status === 'Hired') {
+                    fields[candidate.field].hired++;
+                }
+            });
+            
+            Object.entries(fields).forEach(([field, data]) => {
+                const avgScore = data.total > 0 ? Math.round(data.totalScore / data.total) : 0;
+                const hireRate = data.total > 0 ? Math.round((data.hired / data.total) * 100) : 0;
+                
+                const div = document.createElement('div');
+                div.className = 'flex justify-between items-center p-3 bg-gray-50 rounded-lg';
+                div.innerHTML = `
+                    <div>
+                        <h4 class="font-medium text-gray-800">${field}</h4>
+                        <p class="text-sm text-gray-600">${data.total} candidates</p>
+                    </div>
+                    <div class="text-right">
+                        <p class="font-medium text-gray-800">${avgScore}/100</p>
+                        <p class="text-xs text-gray-500">${hireRate}% hired</p>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            
+            if (Object.keys(fields).length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No field data yet</p>';
+            }
+        }
+
+        function updateRecentActivity() {
+            const container = document.getElementById('recentActivity');
+            container.innerHTML = '';
+            
+            const activities = [];
+            
+            // Add candidate activities
+            candidates.forEach(candidate => {
+                activities.push({
+                    type: 'candidate',
+                    message: `${candidate.name} applied for ${candidate.field}`,
+                    date: new Date().toISOString().split('T')[0]
+                });
+            });
+            
+            // Add test activities
+            testScores.forEach(test => {
+                const candidate = candidates.find(c => c.id === test.candidateId);
+                if (candidate) {
+                    activities.push({
+                        type: 'test',
+                        message: `${candidate.name} completed ${test.testType} test (${test.score}%)`,
+                        date: test.date
+                    });
+                }
+            });
+            
+            // Sort by date and show recent
+            activities.sort((a, b) => new Date(b.date) - new Date(a.date));
+            
+            if (activities.length === 0) {
+                container.innerHTML = '<p class="text-gray-500 text-center py-4">No recent activity</p>';
+                return;
+            }
+            
+            activities.slice(0, 10).forEach(activity => {
+                const div = document.createElement('div');
+                div.className = 'p-3 border border-gray-200 rounded-lg';
+                div.innerHTML = `
+                    <p class="text-sm text-gray-800">${activity.message}</p>
+                    <p class="text-xs text-gray-500 mt-1">${activity.date}</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        function updateAllLists() {
+            updateCandidateList();
+            updateCandidateSelects();
+            updateQualificationsList();
+            updateTestHistory();
+            updateEmployeeList();
+            updatePayrollEmployeeSelect();
+            updatePayrollRecords();
+        }
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'97b56810420d3e27',t:'MTc1NzIzOTcyNC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

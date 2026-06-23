@@ -1,0 +1,23 @@
+   *{
+    margin: 0%;
+    padding: 0%;;
+   }
+   html.body{
+    width: 100%;
+    height: 100%;
+   }
+
+
+
+
+
+   h1{
+        background-color: rgba(147, 112, 216, 0.499);
+        width: 50%;
+        color:hwb(0 13% 9% / 0.936);
+        text-align: center;
+        font-family: Georgia, 'Times New Roman', Times, serif;
+    }
+    body{
+        background-color: rgba(192, 192, 192, 0.996);
+    }
